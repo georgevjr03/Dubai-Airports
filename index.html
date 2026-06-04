@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Kaimoottil · Analyst Problem Management · Dubai Airports</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Manrope:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0A0E14;
+    --bg2:       #0D1219;
+    --bg3:       #111820;
+    --bg4:       #16202B;
+    --teal:      #00A8B0;
+    --teal2:     #00C8D4;
+    --teal-dim:  rgba(0,168,176,0.12);
+    --teal-bdr:  rgba(0,168,176,0.25);
+    --gold:      #C8960C;
+    --gold-dim:  rgba(200,150,12,0.12);
+    --white:     #F0F4F8;
+    --off:       #C4CFD8;
+    --muted:     #6B8091;
+    --rule:      rgba(255,255,255,0.06);
+    --rule2:     rgba(0,168,176,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,14,20,0.96); backdrop-filter: blur(16px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; height: 58px;
+    border-bottom: 1px solid var(--rule2);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 14px; }
+  .nav-runways {
+    display: flex; gap: 3px; align-items: flex-end; height: 18px;
+  }
+  .nav-runways span {
+    display: block; width: 3px; background: var(--teal);
+    animation: runwayBlink 2.2s ease-in-out infinite;
+  }
+  .nav-runways span:nth-child(1) { height: 8px; animation-delay: 0s; }
+  .nav-runways span:nth-child(2) { height: 14px; animation-delay: 0.3s; }
+  .nav-runways span:nth-child(3) { height: 18px; animation-delay: 0.6s; }
+  .nav-runways span:nth-child(4) { height: 14px; animation-delay: 0.9s; }
+  .nav-runways span:nth-child(5) { height: 8px; animation-delay: 1.2s; }
+  @keyframes runwayBlink {
+    0%, 100% { opacity: 0.3; } 50% { opacity: 1; }
+  }
+  .nav-id { font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; color: var(--white); text-transform: uppercase; }
+  .nav-id span { color: var(--teal); }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 56px 88px; position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #0A1520 0%, #0A0E14 50%, #030608 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(0,168,176,0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,168,176,0.8) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-radar {
+    position: absolute; top: 10%; right: 6%; width: 380px; height: 380px;
+    pointer-events: none; opacity: 0.15;
+  }
+  .radar-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    border: 1px solid var(--teal);
+    animation: radarPulse 3s ease-out infinite;
+  }
+  .radar-ring:nth-child(2) { inset: 20%; animation-delay: 0.6s; }
+  .radar-ring:nth-child(3) { inset: 40%; animation-delay: 1.2s; }
+  .radar-ring:nth-child(4) { inset: 60%; animation-delay: 1.8s; }
+  .radar-sweep {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(0,168,176,0.4) 30deg, transparent 30deg);
+    animation: radarSpin 4s linear infinite;
+  }
+  @keyframes radarPulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+  @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-glow {
+    position: absolute; bottom: -20%; left: 30%; transform: translateX(-50%);
+    width: 900px; height: 600px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0,168,176,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-ticker {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 32px;
+    background: rgba(0,168,176,0.07); border-top: 1px solid var(--teal-bdr);
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-ticker-inner {
+    display: flex; white-space: nowrap; animation: ticker 60s linear infinite;
+    font-family: 'Space Mono', monospace; font-size: 0.56rem; color: var(--teal);
+    letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .hero-content { position: relative; z-index: 2; }
+  .hero-flight {
+    font-family: 'Space Mono', monospace; font-size: 0.62rem; color: var(--teal);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .flight-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.6); opacity: 0.4; } }
+  .hero h1 {
+    font-family: 'Bebas Neue', display; font-size: clamp(4.5rem, 10vw, 9.5rem);
+    line-height: 0.88; color: #fff; margin-bottom: 28px; letter-spacing: 0.02em;
+  }
+  .hero h1 em { font-style: normal; color: var(--teal); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .pill {
+    font-family: 'Space Mono', monospace; font-size: 0.54rem; letter-spacing: 0.08em;
+    text-transform: uppercase; border: 1px solid rgba(255,255,255,0.12);
+    color: var(--off); padding: 5px 13px; border-radius: 2px;
+  }
+  .pill.live { background: var(--teal-dim); border-color: var(--teal-bdr); color: var(--teal2); }
+  .pill.gold { background: var(--gold-dim); border-color: rgba(200,150,12,0.3); color: var(--gold); }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Space Mono', monospace; font-size: 0.64rem; letter-spacing: 0.1em;
+    text-transform: uppercase; background: var(--teal); color: #000; font-weight: 700;
+    border: none; padding: 13px 28px; cursor: pointer; text-decoration: none;
+    display: inline-block; transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--teal2); transform: translateY(-1px); }
+  .btn-outline {
+    font-family: 'Space Mono', monospace; font-size: 0.64rem; letter-spacing: 0.1em;
+    text-transform: uppercase; background: transparent; color: var(--teal);
+    border: 1px solid var(--teal-bdr); padding: 13px 28px; text-decoration: none;
+    display: inline-block; transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-outline:hover { background: var(--teal-dim); border-color: var(--teal); }
+
+  /* ── STAT BANNER ── */
+  .stat-banner {
+    display: flex; background: var(--bg3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat-item { flex: 1; padding: 28px 32px; text-align: center; border-right: 1px solid var(--rule); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', display; font-size: 2.6rem; color: var(--teal); line-height: 1; }
+  .stat-label { font-family: 'Space Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 6px; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 88px 56px; max-width: 1260px; margin: 0 auto; }
+  .sec-label { font-family: 'Space Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--teal); margin-bottom: 10px; }
+  .sec-title { font-family: 'Bebas Neue', display; font-size: clamp(2.4rem, 4vw, 3.8rem); color: #fff; margin-bottom: 40px; letter-spacing: 0.03em; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+
+  /* ── JD MATCH ── */
+  .jd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--rule); }
+  .jd-pane { background: var(--bg3); padding: 32px 28px; font-family: 'Space Mono', monospace; font-size: 0.7rem; line-height: 2; }
+  .jd-pane-label { font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .jd-pane .req { color: #7EC8E3; }
+  .jd-pane .match { color: var(--teal2); font-weight: 700; }
+  .jd-pane .tick { color: var(--teal); font-weight: 700; }
+  .jd-pane .part { color: var(--gold); font-weight: 700; }
+
+  /* ── TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; gap: 56px; }
+  .tl-item { padding-left: 30px; border-left: 2px solid var(--teal); }
+  .tl-date { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .tl-role { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+  .tl-co { font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-dept { font-family: 'Space Mono', monospace; font-size: 0.58rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; opacity: 0.85; }
+  .tl-points { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .tl-points li { font-size: 0.9rem; line-height: 1.7; color: #99AABB; padding-left: 18px; position: relative; }
+  .tl-points li::before { content: "›"; position: absolute; left: 0; color: var(--teal); font-size: 1rem; line-height: 1.6; }
+  .tl-points li strong { color: var(--white); }
+  .tl-win {
+    font-family: 'Space Mono', monospace; font-size: 0.6rem; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--teal); border-left: 3px solid var(--teal);
+    padding: 9px 14px; background: var(--teal-dim); line-height: 1.65;
+  }
+
+  /* ── WHY DA ── */
+  .why-section { padding: 88px 56px; background: var(--bg2); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .why-card { background: var(--bg3); border: 1px solid var(--rule); padding: 32px 26px; border-top: 3px solid var(--teal); transition: background 0.2s, border-top-color 0.2s; }
+  .why-card:hover { background: var(--bg4); border-top-color: var(--teal2); }
+  .why-num { font-family: 'Bebas Neue', display; font-size: 2.4rem; color: var(--teal); opacity: 0.35; margin-bottom: 14px; }
+  .why-card h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .why-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.8; }
+
+  /* ── CERTS / PROGRAMMES ── */
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .cert-card { background: var(--bg3); border: 1px solid var(--rule); padding: 26px; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: var(--teal-bdr); }
+  .cert-org { font-family: 'Space Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); }
+  .cert-name { font-size: 1rem; font-weight: 700; color: #fff; margin: 7px 0; }
+  .cert-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.75; margin-bottom: 12px; }
+  .cert-badge { font-family: 'Space Mono', monospace; font-size: 0.52rem; text-transform: uppercase; letter-spacing: 0.08em; border: 1px solid var(--rule); padding: 4px 10px; color: var(--muted); }
+  .cert-badge.itil { background: var(--teal); color: #000; border-color: var(--teal); font-weight: 700; }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .skill-group h3 { font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 12px; }
+  .stags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stag { font-family: 'Space Mono', monospace; font-size: 0.54rem; padding: 4px 10px; border: 1px solid var(--rule); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stag.hot { background: var(--teal); color: #000; border-color: var(--teal); font-weight: 700; }
+  .stag.core { background: var(--bg4); color: var(--off); border-color: rgba(255,255,255,0.1); }
+
+  /* ── CONTACT ── */
+  .contact-section { padding: 88px 56px; background: #000; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .contact-section h2 { font-family: 'Bebas Neue', display; font-size: clamp(2.2rem, 4vw, 3.6rem); color: #fff; line-height: 1.05; letter-spacing: 0.03em; }
+  .contact-section h2 span { color: var(--teal); }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--rule); text-decoration: none; transition: background 0.2s, border-color 0.2s; }
+  .c-link:hover { background: var(--teal-dim); border-color: var(--teal-bdr); }
+  .c-label { font-family: 'Space Mono', monospace; font-size: 0.52rem; text-transform: uppercase; letter-spacing: 0.1em; color: #444; display: block; margin-bottom: 3px; }
+  .c-val { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+  footer { background: #000; border-top: 1px solid var(--rule); padding: 22px 56px; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-family: 'Space Mono', monospace; font-size: 0.55rem; color: #333; letter-spacing: 0.06em; }
+  footer span { color: var(--teal); }
+
+  /* ── FIDS BAR ── */
+  .fids {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: var(--bg4); border-top: 1px solid var(--rule2);
+    padding: 0 56px; height: 68px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .fids-left { display: flex; align-items: center; gap: 20px; }
+  .fids-flight { width: 44px; height: 44px; background: var(--teal-dim); border: 1px solid var(--teal-bdr); display: flex; align-items: center; justify-content: center; }
+  .fids-flight svg { width: 22px; height: 22px; fill: var(--teal); }
+  .fids-info { }
+  .fids-dest { font-size: 0.78rem; font-weight: 700; color: #fff; }
+  .fids-sub { font-family: 'Space Mono', monospace; font-size: 0.54rem; color: var(--muted); margin-top: 2px; }
+  .fids-right { display: flex; align-items: center; gap: 28px; }
+  .fids-status { font-family: 'Space Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .fids-status.boarding { color: var(--teal2); }
+  .fids-prog { width: 200px; height: 2px; background: rgba(255,255,255,0.08); }
+  .fids-prog-fill { height: 100%; background: var(--teal); animation: fidsProgress 8s ease-in-out infinite; }
+  @keyframes fidsProgress { 0% { width: 20%; } 50% { width: 80%; } 100% { width: 20%; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-runways">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="nav-id">GVK <span>·</span> Analyst Portfolio <span>·</span> Dubai Airports</div>
+  </div>
+  <div class="nav-links">
+    <a href="#match">JD Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#why">Why DA</a>
+    <a href="#certs">Credentials</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-radar">
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-sweep"></div>
+  </div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-flight">
+      <div class="flight-dot"></div>
+      CANDIDATE ACTIVE · PROBLEM MANAGEMENT · DUBAI AIRPORTS T&amp;I
+    </div>
+    <h1>GEORGE<br><em>KAIMOOTTIL</em></h1>
+    <div class="hero-meta">
+      <span class="pill live">Available Immediately</span>
+      <span class="pill">UAE Residency Visa</span>
+      <span class="pill">Dubai, UAE</span>
+      <span class="pill gold">McKinsey Forward · Oxford OxML · HPAIR Harvard</span>
+      <span class="pill">ITIL Foundation</span>
+      <span class="pill">B.Tech CSE · IIIT Kottayam</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#match" class="btn-primary">View JD Match →</a>
+      <a href="mailto:georgevjr03@gmail.com" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-ticker">
+    <div class="hero-ticker-inner">
+      ROOT-CAUSE ANALYSIS &nbsp;·&nbsp; 7× DEFECT REDUCTION &nbsp;·&nbsp; SQL REPORTING PIPELINES &nbsp;·&nbsp; KNOWLEDGE MANAGEMENT DOCUMENTATION &nbsp;·&nbsp; PYTHON AUTOMATION −40% OVERHEAD &nbsp;·&nbsp; ITIL FOUNDATION &nbsp;·&nbsp; AWS CCP &nbsp;·&nbsp; AZURE AZ-900 &nbsp;·&nbsp; MCKINSEY FORWARD 2025 &nbsp;·&nbsp; OXFORD OxML 2025 &nbsp;·&nbsp; MIT STARTUP ENGINEERING CULTURE &nbsp;·&nbsp; GOVERNMENT IT SYSTEMS UAE &amp; KSA &nbsp;·&nbsp; PROBLEM MANAGEMENT DISCIPLINE &nbsp;·&nbsp; ERROR CONTROL MONITORING &nbsp;·&nbsp; INCIDENT TREND ANALYSIS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      ROOT-CAUSE ANALYSIS &nbsp;·&nbsp; 7× DEFECT REDUCTION &nbsp;·&nbsp; SQL REPORTING PIPELINES &nbsp;·&nbsp; KNOWLEDGE MANAGEMENT DOCUMENTATION &nbsp;·&nbsp; PYTHON AUTOMATION −40% OVERHEAD &nbsp;·&nbsp; ITIL FOUNDATION &nbsp;·&nbsp; AWS CCP &nbsp;·&nbsp; AZURE AZ-900 &nbsp;·&nbsp; MCKINSEY FORWARD 2025 &nbsp;·&nbsp; OXFORD OxML 2025 &nbsp;·&nbsp; MIT STARTUP ENGINEERING CULTURE &nbsp;·&nbsp; GOVERNMENT IT SYSTEMS UAE &amp; KSA &nbsp;·&nbsp; PROBLEM MANAGEMENT DISCIPLINE &nbsp;·&nbsp; ERROR CONTROL MONITORING &nbsp;·&nbsp; INCIDENT TREND ANALYSIS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+</section>
+
+<!-- STAT BANNER -->
+<div class="stat-banner">
+  <div class="stat-item">
+    <div class="stat-num">7×</div>
+    <div class="stat-label">Defect Reduction Delivered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">40%</div>
+    <div class="stat-label">Reporting Overhead Reduction</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2+</div>
+    <div class="stat-label">Years IT Systems Analytics</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3×</div>
+    <div class="stat-label">World-Programme Selections</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">0</div>
+    <div class="stat-label">Downtime During Critical Fix</div>
+  </div>
+</div>
+
+<!-- JD MATCH -->
+<div id="match" style="background: var(--bg2); padding: 88px 0 0;">
+  <div style="padding: 0 56px; max-width: 1260px; margin: 0 auto;">
+    <div class="sec-label">Role Alignment</div>
+    <div class="sec-title" style="border-bottom: 1px solid var(--rule); padding-bottom: 18px;">JD Requirement × Profile Match</div>
+  </div>
+  <div class="jd-grid">
+    <div class="jd-pane">
+      <div class="jd-pane-label">Dubai Airports — What You'll Deliver</div>
+      <span class="req">Identify trends and Problem sources</span><br>
+      <span class="req">by reviewing Incident & Problem analysis</span><br><br>
+      <span class="req">Manage, maintain and publish BT</span><br>
+      <span class="req">Knowledge Management — ensure</span><br>
+      <span class="req">it reflects business needs</span><br><br>
+      <span class="req">Identify & implement cost reduction</span><br>
+      <span class="req">opportunities</span><br><br>
+      <span class="req">Recommendations for Problem &</span><br>
+      <span class="req">Knowledge Management process</span><br>
+      <span class="req">improvements</span><br><br>
+      <span class="req">Monitor effectiveness of error control</span><br>
+      <span class="req">and recommend improvements</span>
+    </div>
+    <div class="jd-pane">
+      <div class="jd-pane-label">George Kaimoottil — Profile Evidence</div>
+      <span class="tick">✓</span> <span class="match">Sole analyst on live gov system</span><br>
+      <span class="match">— identified 3 defect root-cause categories</span><br><br>
+      <span class="tick">✓</span> <span class="match">Produced data flow diagrams, defect</span><br>
+      <span class="match">analysis reports &amp; operational SOPs</span><br>
+      <span class="match">enabling independent team monitoring</span><br><br>
+      <span class="tick">✓</span> <span class="match">Python automation reduced reporting</span><br>
+      <span class="match">overhead 40% — measurable cost-of-</span><br>
+      <span class="match">effort reduction for UAE gov client</span><br><br>
+      <span class="tick">✓</span> <span class="match">Recommended &amp; implemented corrective</span><br>
+      <span class="match">validation logic; rebuilt processes from</span><br>
+      <span class="match">first principles after root-cause analysis</span><br><br>
+      <span class="tick">✓</span> <span class="match">Iterative validation cycles post-fix;</span><br>
+      <span class="match">7× error rate improvement monitored</span><br>
+      <span class="match">to under 2% with zero downtime</span>
+    </div>
+  </div>
+  <div class="jd-grid" style="margin-top: 2px;">
+    <div class="jd-pane">
+      <div class="jd-pane-label">Dubai Airports — What You Bring</div>
+      <span class="req">Bachelor's degree in Engineering /</span><br>
+      <span class="req">Computer Science / IT / Related</span><br><br>
+      <span class="req">3–5 years overall & relevant experience</span><br><br>
+      <span class="req">Technical knowledge of LAN, WAN,</span><br>
+      <span class="req">Data Centres, Servers, Storage, Security</span><br><br>
+      <span class="req">Knowledge of corporate applications</span><br>
+      <span class="req">and ERP solutions</span><br><br>
+      <span class="req">Network, data centre &amp; application</span><br>
+      <span class="req">management tools</span>
+    </div>
+    <div class="jd-pane">
+      <div class="jd-pane-label">George Kaimoottil — Profile Evidence</div>
+      <span class="tick">✓</span> <span class="match">B.Tech CSE — IIIT Kottayam 2025</span><br>
+      <span class="match">Database Systems, Networks, OS, AI,</span><br>
+      <span class="match">Systems Design, Statistical Analysis</span><br><br>
+      <span class="part">◈</span> <span style="color: var(--gold);">2+ years production IT systems &amp; analytics</span><br>
+      <span style="color: var(--gold);">— strong analytical foundation, high agility</span><br><br>
+      <span class="tick">✓</span> <span class="match">AWS CCP (cloud infra, Lambda, data</span><br>
+      <span class="match">services), Azure AZ-900, Firebase, AWS/</span><br>
+      <span class="match">cloud data centre architecture concepts</span><br><br>
+      <span class="tick">✓</span> <span class="match">SQL (MySQL, PostgreSQL, MSSQL),</span><br>
+      <span class="match">Python, dashboard development for</span><br>
+      <span class="match">UAE &amp; KSA government enterprise clients</span><br><br>
+      <span class="tick">✓</span> <span class="match">ITIL Foundation — incident management,</span><br>
+      <span class="match">problem management, service workflows</span>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="sec-label">Career History</div>
+  <div class="sec-title">Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-date">Oct 2025 – Present</div>
+      <div class="tl-role">IT Systems & Data Analyst</div>
+      <div class="tl-co">Emdad Human Resources Company  ·  Riyadh, KSA (Remote from UAE)</div>
+      <div class="tl-dept">IT Department  ·  Government Systems  ·  Critical Incident Response</div>
+      <ul class="tl-points">
+        <li>Deployed as <strong>sole analyst</strong> on a live government IT data system incident — 500+ active records, 15% error rate, no documentation, active operational use. Full ownership of investigation, root-cause analysis, and resolution.</li>
+        <li>Identified <strong>three distinct root-cause defect categories</strong> through exhaustive data investigation — mapped error propagation paths and rebuilt validation logic from first principles.</li>
+        <li>Produced comprehensive <strong>knowledge management documentation</strong>: data flow diagrams, defect analysis reports, operational SOPs — enabling the client team to monitor and maintain quality independently post-handover.</li>
+        <li>Monitored <strong>error control effectiveness</strong> through iterative validation cycles; recommended process improvements after each cycle; presented findings to Saudi government IT stakeholders in accessible, non-technical formats.</li>
+        <li>Applied systematic data mining across poorly structured datasets to surface hidden defect trends not visible in surface-level reporting.</li>
+      </ul>
+      <div class="tl-win">▶ 7× DEFECT REDUCTION (15% → UNDER 2%) · SOLE ANALYST · SIX WEEKS · ZERO OPERATIONAL DOWNTIME</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">May 2025 – Present</div>
+      <div class="tl-role">Data Analyst & Reporting Systems Developer</div>
+      <div class="tl-co">Reach Group  ·  Dubai, UAE</div>
+      <div class="tl-dept">IT & Data Services  ·  UAE & KSA Government Clients</div>
+      <ul class="tl-points">
+        <li>Build and maintain <strong>SQL reporting pipelines</strong> (MySQL, PostgreSQL) — complex queries extracting and joining multi-source operational data for UAE and KSA government agency clients on recurring reporting cycles.</li>
+        <li>Develop and publish <strong>performance dashboards</strong> translating raw IT operational data into visual KPI reports for weekly and quarterly business review cycles; support senior client leadership in interpreting data trends.</li>
+        <li><strong>Python automation</strong> scripts reduced manual reporting overhead by 40% for a UAE government client through scripted data pipeline optimisation.</li>
+        <li>Design data collection processes from first principles — schemas, validation rules, ingestion pipelines; conduct root-cause analysis of data discrepancies, reporting anomalies, and quality defects.</li>
+      </ul>
+      <div class="tl-win">▶ 40% REPORTING OVERHEAD REDUCTION · PYTHON AUTOMATION · LIVE UAE GOVERNMENT IT CLIENT</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Jun 2024 – Apr 2025</div>
+      <div class="tl-role">Technical Analyst & Data Systems Developer</div>
+      <div class="tl-co">Maura (MIT-Founded AI Startup, San Francisco)  ·  Remote UAE/Sweden/USA</div>
+      <div class="tl-dept">US Engineering Culture  ·  Data Infrastructure  ·  Cloud Systems</div>
+      <ul class="tl-points">
+        <li>Built production data collection and processing systems from first principles inside a <strong>US-culture MIT-founded startup</strong> — full ownership of schemas, ingestion pipelines, validation logic under US engineering standards.</li>
+        <li>Implemented Python data pipelines across AWS and Firebase environments; coordinated analytical delivery across UAE, Sweden, and USA with systematic documentation and zero tolerance for imprecision.</li>
+        <li>Operated in an engineering culture where every assumption was validated with data — the same rigour Problem Management at Dubai Airports requires.</li>
+      </ul>
+      <div class="tl-win">▶ PRODUCTION IT SYSTEMS · US/MIT ENGINEERING CULTURE · A PRECISION STANDARD MOST REGIONAL CANDIDATES HAVE NOT EXPERIENCED</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY DA -->
+<section class="why-section" id="why">
+  <div style="max-width: 1260px; margin: 0 auto;">
+    <div class="sec-label">Genuine Fit</div>
+    <div class="sec-title" style="border-bottom: 1px solid var(--rule); padding-bottom: 18px;">Why Dubai Airports — Specifically</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h3>Operational Consequence</h3>
+        <p>Dubai Airports' Technology & Infrastructure team manages systems that run one of the world's busiest airports, 24 hours a day. Problem Management here means analytical rigour has direct operational and safety consequences — not just business KPIs. That level of analytical consequence is exactly what motivates me.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h3>The DA Problem Management Mandate</h3>
+        <p>Root-cause trend analysis, knowledge base management, error control monitoring, process improvement recommendations — this is the exact problem-investigation and documentation discipline I have been developing in live, high-stakes IT environments. I am not learning these skills here; I am bringing them.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h3>UAE Infrastructure Mission</h3>
+        <p>Dubai Airports is not just an employer — it is a core piece of the UAE's global ambition. The airport that connects 90M+ passengers per year to the world is the kind of institution where the work you do genuinely matters. I want to be part of that, and I want to earn my place here through analytical delivery.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <h3>Cross-Functional Collaboration</h3>
+        <p>Problem Management at Dubai Airports requires working across IT operations, service teams, and business stakeholders — translating analytical findings into operational decisions. I have been doing exactly this: sole analytical interface for Saudi government IT operations throughout a live critical incident for six weeks.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <h3>High-Standard Environment</h3>
+        <p>I was accepted to McKinsey Forward Programme and Oxford OxML Summer School — both selected from worldwide candidates. I worked inside a US/MIT-culture startup with zero tolerance for imprecision. Dubai Airports is the UAE equivalent of that standard. I don't want an easier environment.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <h3>Game-Changing Mindset</h3>
+        <p>"This is where game-changing happens" — Dubai Airports' own framing of its Technology & Infrastructure team. That is the kind of ambition I want to be surrounded by and contribute to. Bringing analytical innovation — better root-cause processes, smarter dashboards, faster knowledge management — to DA T&I is not a job. It is a mission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certs">
+  <div class="sec-label">Credentials</div>
+  <div class="sec-title">Certifications & Global Programmes</div>
+  <div class="cert-grid" style="margin-bottom: 40px;">
+    <div class="cert-card">
+      <div class="cert-org">AXELOS / PeopleCert</div>
+      <div class="cert-name">ITIL Foundation</div>
+      <div class="cert-desc">IT service management, incident management, problem management lifecycle, error control, knowledge management, continual improvement — the exact framework Dubai Airports Problem Management operates within.</div>
+      <span class="cert-badge itil">Core Role Requirement</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-org">Amazon Web Services</div>
+      <div class="cert-name">AWS Certified Cloud Practitioner</div>
+      <div class="cert-desc">Cloud data infrastructure, Lambda, analytics services, compute and storage fundamentals — cloud infrastructure knowledge applicable to DA data centre and application environments.  Feb 2024 – Active.</div>
+      <span class="cert-badge">Active</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-org">Microsoft</div>
+      <div class="cert-name">Azure Fundamentals AZ-900</div>
+      <div class="cert-desc">Cloud and data systems architecture, enterprise IT services, Microsoft enterprise application environment — foundational knowledge across the enterprise cloud and application management landscape.</div>
+      <span class="cert-badge">Active</span>
+    </div>
+    <div class="cert-card">
+      <div class="cert-org">Google / Coursera</div>
+      <div class="cert-name">IT Support Professional Certificate</div>
+      <div class="cert-desc">Python, OS fundamentals, networking, data systems administration, troubleshooting methodology — IT support and infrastructure fundamentals directly applicable to a T&I Problem Management environment.</div>
+      <span class="cert-badge">Active</span>
+    </div>
+  </div>
+
+  <div class="sec-label" style="margin-top: 20px;">Global Programme Selections — 2025</div>
+  <div class="cert-grid">
+    <div class="cert-card" style="border-top: 3px solid var(--gold);">
+      <div class="cert-org" style="color: var(--gold);">McKinsey & Company</div>
+      <div class="cert-name">McKinsey Forward Programme 2025</div>
+      <div class="cert-desc">Selected from worldwide candidates on analytical capability, structured problem-solving, and growth mindset — McKinsey's competitive development programme for future analytical leaders.</div>
+      <span class="cert-badge" style="border-color: var(--gold); color: var(--gold);">Worldwide Selection</span>
+    </div>
+    <div class="cert-card" style="border-top: 3px solid var(--gold);">
+      <div class="cert-org" style="color: var(--gold);">University of Oxford</div>
+      <div class="cert-name">Oxford OxML Summer School 2025</div>
+      <div class="cert-desc">Selected from worldwide candidates for Oxford's Machine Learning Summer School — advanced ML fundamentals, generative AI, and analytical methods training at one of the world's leading institutions.</div>
+      <span class="cert-badge" style="border-color: var(--gold); color: var(--gold);">Worldwide Selection</span>
+    </div>
+    <div class="cert-card" style="border-top: 3px solid var(--gold); grid-column: 1 / -1;">
+      <div class="cert-org" style="color: var(--gold);">Harvard University</div>
+      <div class="cert-name">HPAIR Harvard Delegate 2025</div>
+      <div class="cert-desc">Harvard Project for Asian and International Relations — engaged with global leaders across business, policy, and technology; selected as delegate from worldwide applicants on analytical capability and leadership potential.</div>
+      <span class="cert-badge" style="border-color: var(--gold); color: var(--gold);">Worldwide Selection</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div style="background: var(--bg2); padding: 88px 0;">
+  <div class="section" style="padding-top: 0; padding-bottom: 0;">
+    <div class="sec-label">Technical Profile</div>
+    <div class="sec-title">Skills & Tools</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Problem & Incident Analysis</h3>
+        <div class="stags">
+          <span class="stag hot">Root-Cause Analysis</span>
+          <span class="stag hot">Defect Trend Investigation</span>
+          <span class="stag hot">Error Control Monitoring</span>
+          <span class="stag core">Incident Pattern Analysis</span>
+          <span class="stag core">ITIL Problem Management</span>
+          <span class="stag core">Process Improvement</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data & Reporting</h3>
+        <div class="stags">
+          <span class="stag hot">SQL (MySQL · PostgreSQL · MSSQL)</span>
+          <span class="stag hot">Python Automation</span>
+          <span class="stag hot">Dashboard Development</span>
+          <span class="stag core">KPI Reporting</span>
+          <span class="stag core">Business Review Reports</span>
+          <span class="stag core">Data Pipeline Design</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>IT Infrastructure Knowledge</h3>
+        <div class="stags">
+          <span class="stag hot">AWS (CCP Certified)</span>
+          <span class="stag hot">Azure AZ-900</span>
+          <span class="stag core">LAN / WAN Fundamentals</span>
+          <span class="stag core">Data Centre Concepts</span>
+          <span class="stag core">Linux · Git</span>
+          <span class="stag core">Firebase · Cloud Storage</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Knowledge Management & Comms</h3>
+        <div class="stags">
+          <span class="stag hot">SOP Authoring</span>
+          <span class="stag hot">Data Flow Documentation</span>
+          <span class="stag core">Stakeholder Reporting</span>
+          <span class="stag core">Technical-to-Non-Technical Comms</span>
+          <span class="stag core">Process Documentation</span>
+          <span class="stag core">Government Client Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div>
+    <h2>READY TO<br><span>CONNECT THE</span><br>DOTS.</h2>
+    <p style="margin-top: 24px; font-size: 0.9rem; color: var(--muted); line-height: 1.8; max-width: 400px;">Dubai-based, UAE Residency Visa holder, available immediately. Genuinely excited about the Analyst — Problem Management role at Dubai Airports Technology & Infrastructure — not just the title.</p>
+  </div>
+  <div class="contact-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div>
+        <span class="c-label">Email</span>
+        <span class="c-val">georgevjr03@gmail.com</span>
+      </div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div>
+        <span class="c-label">Mobile</span>
+        <span class="c-val">+971 50 938 2514</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://georgevjr03.github.io/AmazonV2/" target="_blank">
+      <div>
+        <span class="c-label">Portfolio</span>
+        <span class="c-val">georgevjr03.github.io/Portfolio</span>
+      </div>
+    </a>
+    <a class="c-link" href="https://github.com/georgevjr03" target="_blank">
+      <div>
+        <span class="c-label">GitHub</span>
+        <span class="c-val">github.com/georgevjr03</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>George Varughese Kaimoottil &nbsp;·&nbsp; <span>Analyst — Problem Management</span> &nbsp;·&nbsp; Dubai Airports Technology &amp; Infrastructure</p>
+  <p>Dubai, UAE &nbsp;·&nbsp; UAE Residency Visa &nbsp;·&nbsp; <span>Immediate Start</span></p>
+</footer>
+
+<!-- FIDS BAR (Flight Information Display) -->
+<div class="fids">
+  <div class="fids-left">
+    <div class="fids-flight">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+      </svg>
+    </div>
+    <div class="fids-info">
+      <div class="fids-dest">George Kaimoottil → Analyst, Problem Management · Dubai Airports T&I</div>
+      <div class="fids-sub">B.Tech CSE · ITIL Foundation · AWS CCP · McKinsey Forward · Oxford OxML · UAE Residency</div>
+    </div>
+  </div>
+  <div class="fids-right">
+    <div class="fids-status boarding">● AVAILABLE TO JOIN</div>
+    <div class="fids-prog"><div class="fids-prog-fill"></div></div>
+  </div>
+</div>
+
+<div style="height: 68px;"></div>
+
+</body>
+</html>
